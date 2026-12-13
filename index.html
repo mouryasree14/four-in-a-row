@@ -46,7 +46,7 @@ body{background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 @media(prefers-reduced-motion:reduce){body{animation:none}}
 #game{background:repeating-conic-gradient(#dcebfb 0 25%,#eef5fd 0 50%) 0 0/32px 32px}
 </style>
-<main><div id="load"><i></i></div><div style="text-align:center">LOADING...</div>
+<main><div id="loader"><div id="load"><i></i></div><div style="text-align:center">LOADING...</div></div>
 <div class="win"><div class="bar"><span>FOURINAROW.EXE</span><button id="back" aria-label="Go back" hidden>X</button></div>
 <div id="home" class="scene"><button id="start">START</button>
 <div id="menu" hidden><div style="display:flex;flex-direction:column;align-items:center;gap:12px"><button class="go" id="vsai">VS AI</button><button class="go" id="two2">TWO PLAYERS</button>
@@ -88,7 +88,7 @@ function put(c,p){last=c+","+g[c].length;g=drop(g,c,p);beep(p==1?330:250);if(won
 function ai(){busy=true;draw("AI is thinking...");timer=setTimeout(()=>{share=search(g,2,+$("lvl").value);const end=put(share.indexOf(Math.max(...share)),2);busy=false;draw(end||prompt2())},350)}
 function you(c){hist.push({g,last,share,turn});const p=pair?turn:1,end=put(c,p);if(end)draw(end);else if(pair){turn=3-p;draw(prompt2())}else ai()}
 function reset(){clearTimeout(timer);g=[[],[],[],[],[],[],[]];hist=[];over=busy=false;last="";share=Array(7).fill(0);turn=1;undos=0;winc=[];!pair&&$("first").value=="2"?ai():draw(prompt2())}
-function show(playing){$("home").hidden=playing;$("game").hidden=$("back").hidden=!playing;$("warn").hidden=true}
+function show(playing){$("loader").hidden=playing;$("home").hidden=playing;$("game").hidden=$("back").hidden=!playing;$("warn").hidden=true}
 function begin(two){pair=two;const a=$("c1").value||"#f2793d";let b=$("c2").value||"#5fae3c";if(a==b)b=a=="#5fae3c"?"#8b55c9":"#5fae3c";$("game").style.setProperty("--you",a);$("game").style.setProperty("--ai",b);pts=[0,0];streak=[0,0];show(true);reset()}
 $("start").onclick=()=>{$("start").hidden=true;$("menu").hidden=false};
 $("vsai").onclick=()=>begin(false);$("two2").onclick=()=>begin(true);$("new").onclick=reset;
