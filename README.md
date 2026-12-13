@@ -2,7 +2,7 @@
 
 A retro pixel-style Four in a Row game where you play a friend or a self-trained neural network, plus a small research experiment on how that AI learns.
 
-**Play online:** https://mouryasree14.github.io/four-in-a-row/
+**Play online:** https://four-in-a-row-one.vercel.app/
 
 ## Features
 - Play against the AI (Easy, Medium, Hard) or a friend on the same device
