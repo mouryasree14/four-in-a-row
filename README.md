@@ -32,7 +32,6 @@ Does extra training on positions where the network and its search disagree reduc
 
 Disagreement retraining showed **no clear benefit**. Neither kind of extra training beat the base model, and high-disagreement positions had fewer mistakes, not more.
 
-![Mistakes by game stage](results/mistake_map.png)
 
 ## Run the Python version
 Needs Python 3.9+.
